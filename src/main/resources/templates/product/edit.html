@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" crossorigin="anonymous">
+</head>
+<body>
+
+<nav th:replace="~{_navbar :: navbar}"></nav>
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h4 class="mb-4">Chỉnh sửa sản phẩm</h4>
+
+    <form th:action="@{/products/edit}" th:object="${product}"
+          method="post" enctype="multipart/form-data">
+
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{image}">
+
+        <div class="mb-3">
+            <label class="form-label">Tên sản phẩm</label>
+            <input class="form-control" type="text" th:field="*{name}">
+            <div class="text-danger mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Giá</label>
+            <input class="form-control" type="number" th:field="*{price}">
+            <div class="text-danger mt-1" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hình ảnh mới (để trống nếu không đổi)</label>
+            <div th:if="${product.image != null and !product.image.isEmpty()}" class="mb-2">
+                <img th:src="@{/images/} + ${product.image}" height="80"
+                     style="border-radius:4px; object-fit:cover;">
+                <small class="text-muted ms-2" th:text="${product.image}"></small>
+            </div>
+            <input class="form-control" type="file" name="imageProduct" accept="image/png, image/jpeg">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Danh mục</label>
+            <select name="category.id" class="form-select">
+                <option value="">-- Chọn danh mục --</option>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat.id}"
+                        th:text="${cat.name}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-warning">Cập nhật</button>
+        <a th:href="@{/products}" class="btn btn-secondary ms-2">Hủy</a>
+    </form>
+</div>
+
+<footer class="text-center mt-4">
+    <hr/><p>&copy; 2025 - J2EE</p>
+</footer>
+</body>
+</html>
